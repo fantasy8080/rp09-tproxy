@@ -8,7 +8,7 @@
 >
 > 本包不含任何 SSH 解锁工具。使用它不要求禁用系统防火墙；只读查看规则时用 `XTABLES_LIBDIR` 指向下面的目录即可。
 
-发布及验证日期：2026-12-25。完整的测试记录见 `docs/TEST-REPORT.md`，背景故事见 `docs/RELEASE-ARTICLE.md`。
+发布及验证日期：2026-12-25。完整的测试记录见 `docs/TEST-REPORT.md。
 
 ## 包里有什么
 
