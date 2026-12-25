@@ -154,4 +154,4 @@ source/upstream/ 保存了两个原始补丁与单独截出来的 skbuff.h 片�
 - iptables 及两个用户态插件：GPL-2.0（source/COPYING.iptables）。
 - 对应的内核源码 = Linux v6.6.47 原版 + 本包 skbuff.h.patch + config.build；对应的 iptables 源码 = iptables 1.6.2 原版 + 本目录记录的版本头/编译选项。原始 tar 可从上面地址获得并核对哈希。
 
-本包由一次真实设备实测总结而来，不是小米或上游官方支持。涉及硬件可变数据的序列号、MAC、密码和备份均未包含在发布包内。
+
