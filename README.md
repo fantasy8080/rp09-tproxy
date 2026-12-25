@@ -184,4 +184,4 @@ iptables -t mangle -S | grep TPROXY
 
 如果你在别的固件上读到 224 字节的结论，或者 iptables 是别的版本，先停下来。这个包是一次实测的产物，不是通用解决方案。
 
-参考与致谢：Linux v6.6.47、iptables 1.6.2、qosmio/openwrt-ipq（24.10-nss，commit 2a9a39243cf39a053b25286826be711505605029）。本包不包含小米官方源码。本包在be7200pro，固件1.0.36的环境中测试通过，其他固件版本是否可用未知，请谨慎！
+参考与致谢：Linux v6.6.47、iptables 1.6.2、qosmio/openwrt-ipq（24.10-nss，commit 2a9a39243cf39a053b25286826be711505605029）。本包不包含小米官方源码。本包在be7200pro，固件1.0.36的环境中测试通过，其他固件版本是否可用未知！
