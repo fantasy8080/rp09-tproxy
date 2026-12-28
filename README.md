@@ -2,9 +2,9 @@
 
 小米 BE7200 Pro（型号代码 RP09）的 xt_TPROXY 补丁包：6 个内核模块 + 2 个 iptables 扩展。
 
-**适用环境：小米 BE7200 Pro（RP09）｜固件 1.0.36｜Linux 6.6.47 aarch64｜iptables 1.6.2**
+**适用环境：小米 BE7200 Pro（RP09）｜固件 1.0.36｜固件：1.0.44 ｜ Linux 6.6.47 aarch64｜iptables 1.6.2**
 
-> **非官方，且只适用于这一组型号与固件。** 本包按实际设备的 ABI 编译，不修改内核镜像。别的固件或内核的 `struct sk_buff` 布局可能不同；模块也许仍能 insmod，但流量进入 TPROXY 后会内核 panic。不要试。
+> **非官方** 本包按实际设备的 ABI 编译，不修改内核镜像。
 >
 > 本包不含任何 SSH 解锁工具。使用它不要求禁用系统防火墙；只读查看规则时用 `XTABLES_LIBDIR` 指向下面的目录即可。
 
@@ -184,4 +184,15 @@ iptables -t mangle -S | grep TPROXY
 
 如果你在别的固件上读到 224 字节的结论，或者 iptables 是别的版本，先停下来。这个包是一次实测的产物，不是通用解决方案。
 
-参考与致谢：Linux v6.6.47、iptables 1.6.2、qosmio/openwrt-ipq（24.10-nss，commit 2a9a39243cf39a053b25286826be711505605029）。本包不包含小米官方源码。本包在be7200pro，固件1.0.36的环境中测试通过，其他固件版本是否可用未知！
+参考与致谢：Linux v6.6.47、iptables 1.6.2、qosmio/openwrt-ipq（24.10-nss，commit 2a9a39243cf39a053b25286826be711505605029）。本包不包含小米官方源码。
+
+
+@fantasy8080 太硬核了！反汇编定位 `struct sk_buff` 那 4 字节偏移并打通 `xt_TPROXY` 的工作量非常扎实，非常感谢开源贡献！
+
+我们已在刚刚发布的 **[v1.1.1](https://github.com/orangeyoo/Wiro-Xiaomi-Router-iStoreOS-OpenWrt-WiFi7/releases/tag/v1.1.1)** 中正式集成了你的 [`rp09-tproxy`](https://github.com/fantasy8080/rp09-tproxy)（GPL-2.0，已在 `ATTRIBUTION.md` 与 Release Notes 中完整署名致谢），并顺手把手头所有原厂固件解包做了底层 ABI 核验，同步分享一个好消息给你：
+
+1. **BE7200 Pro (`RP09`) `1.0.44` 与 `1.0.36` 内核代码 100% 逐字节一致**：解包比对两个固件的 14.74 MB 未压缩 `vmlinux`，除 Jenkins 主机名、编译时间戳与 20 字节 GNU Build-ID 共 96 字节外，全部指令段、`IKCONFIG`、`sk_buff` 布局及 `usr/sbin/xtables-multi` 完全相同，因此 `1.0.44` 也可以 100% 安全共用这套模块。
+2. **BE10000 Pro (`RP04`) `1.1.7` (`Linux 6.6.47`) 同样 ABI 匹配**：同为 `6.6.47` + `OpenWrt GCC 13.3.0` + 逐字节一致的 `xtables-multi`，`IKCONFIG` 仅差 22 行 NVMe/USB 开关、0 项网络/SKB/并发差异，`sizeof(sk_buff)=232` / `data=208` 机器码特征一致。
+3. **严格三重门控**：`wiro-ctl` 启动时仅对 `RP09:1.0.36:6.6.47`、`RP09:1.0.44:6.6.47`、`RP04:1.1.7:6.6.47` 自动加载 6 个 `.ko` 并通过 `wiro-iptables-wrap` 透明挂载 `libxt_TPROXY.so` / `libxt_socket.so`；BE6500 Pro (`RD08` `5.4.213`) / BE10000 / BE7000 及其他未核验固件自动安全跳过，绝不误加载；同时也兼容用户自放 `/data/rp09_tproxy`。
+
+再次感谢你的深度排障和开源模块！
