@@ -4,7 +4,7 @@
 
 **适用环境：小米 BE7200 Pro（RP09）｜固件 1.0.36｜固件：1.0.44 ｜ Linux 6.6.47 aarch64｜iptables 1.6.2**
 
-本包已经过 @orangeyoo(https://github.com/orangeyoo/Wiro-Xiaomi-Router-iStoreOS-OpenWrt-WiFi7/commits?author=orangeyoo))实机验证测试通过be7200pro 1.0.36，1.0.44皆能正常使用并稳定运行。
+本包已经过 @orangeyoo(https://github.com/orangeyoo/Wiro-Xiaomi-Router-iStoreOS-OpenWrt-WiFi7/commits?author=orangeyoo)实机验证测试通过be7200pro 1.0.36，1.0.44皆能正常使用并稳定运行。
 
 > **非官方** 本包按实际设备的 ABI 编译，不修改内核镜像。
 >
